@@ -9,7 +9,12 @@ connectDB();
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+    origin: [
+        process.env.FRONT_END_URL!,
+    ],
+    credentials: true,
+}));
 app.use(express.json());
 
 app.get("/", (_, res) => res.send("MyShop API is running"));
