@@ -63,7 +63,7 @@ export const addShopInfo = async (req: Request, res: Response) => {
     try {
         const { email, shopName, shopAddress } = req.body;
 
-        const shopInfo = await ShopInfo.insertOne(
+        const shopInfo = await ShopInfo.create(
             { email, shopName, shopAddress }
         );
 
