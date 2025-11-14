@@ -10,7 +10,7 @@ export const signup = async (req: Request, res: Response) => {
 
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        const newUser = await User.create({
+        const newUser = await User.insertOne({
             username,
             email,
             password: hashedPassword,
@@ -63,7 +63,7 @@ export const addShopInfo = async (req: Request, res: Response) => {
     try {
         const { email, shopName, shopAddress } = req.body;
 
-        const shopInfo = await ShopInfo.create(
+        const shopInfo = await ShopInfo.insertOne(
             { email, shopName, shopAddress }
         );
 
