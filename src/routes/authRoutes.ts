@@ -1,13 +1,17 @@
 import express from "express";
-import { signup, login, addShopInfo, getUser, checkEmail } from "../controllers/authController.js";
+import {
+  register,
+  login,
+  getMe,
+  updateShop,
+} from "../controllers/authController.js";
 import { protect } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-router.post("/signup", signup);
-router.post("/check-email", checkEmail);
+router.post("/register", register);
 router.post("/login", login);
-router.post("/shop-info", addShopInfo);
-router.get("/user", protect, getUser);
+router.get("/me", protect, getMe);
+router.patch("/shop", protect, updateShop);
 
 export default router;

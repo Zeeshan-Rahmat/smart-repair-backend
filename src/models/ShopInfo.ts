@@ -1,18 +1,20 @@
-import mongoose, { Schema, Document } from "mongoose";
+import mongoose, { Schema } from "mongoose";
+import { IShopInfo } from "../types/appTypes.js";
 
-export interface IShopInfo extends Document {
-    email: string;
-    shopName?: string;
-    shopAddress?: string;
-}
-
-const userSchema = new Schema<IShopInfo>(
-    {
-        email: { type: String, required: true, unique: true },
-        shopName: { type: String },
-        shopAddress: { type: String }
+const shopInfoSchema = new Schema<IShopInfo>(
+  {
+    ownerId: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+      unique: true,
+      index: true,
     },
-    { timestamps: true, collection: "shopInfo" }
+    shopName: { type: String, required: true, trim: true },
+    shopAddress: { type: String, trim: true, default: "" },
+    phone: { type: String, trim: true, default: "" },
+  },
+  { timestamps: true, collection: "shopInfo" },
 );
 
-export const ShopInfo = mongoose.model<IShopInfo>("ShopInfo", userSchema);
+export const ShopInfo = mongoose.model<IShopInfo>("ShopInfo", shopInfoSchema);
