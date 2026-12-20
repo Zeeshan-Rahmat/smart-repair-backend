@@ -1,5 +1,5 @@
 import { Document, Types } from "mongoose";
-import { REPAIR_STATUSES } from "../constants/index.js";
+import { PAYMENT_METHODS, REPAIR_STATUSES } from "../constants/index.js";
 
 // Shop Types
 export interface IShopInfo extends Document {
@@ -45,6 +45,19 @@ export interface IRepairJobStatusHistory extends Document {
   note?: string;
   changedBy: Types.ObjectId;
   createdAt: Date;
+}
+
+// Payment Types
+export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
+
+export interface IPayment extends Document {
+  ownerId: Types.ObjectId;
+  repairJobId: Types.ObjectId;
+  amountMinor: number;
+  method: PaymentMethod;
+  reference?: string;
+  note?: string;
+  receivedAt: Date;
 }
 
 // User Types

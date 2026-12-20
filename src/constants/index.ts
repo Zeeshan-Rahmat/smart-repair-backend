@@ -6,3 +6,10 @@ export const REPAIR_STATUSES = [
   "Completed",
   "Cancelled",
 ] as const;
+
+export const PAYMENT_METHODS = [
+  "Cash",
+  "Bank Transfer",
+  "Card",
+  "Other",
+] as const;
