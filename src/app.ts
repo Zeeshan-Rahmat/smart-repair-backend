@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import authRoutes from "./routes/authRoutes.js";
 import customerRoutes from "./routes/customerRoutes.js";
+import repairJobRoutes from "./routes/repairJobRoutes.js";
 
 const app = express();
 
@@ -23,5 +24,6 @@ app.get("/", (_, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/customers", customerRoutes);
+app.use("/api/repair-jobs", repairJobRoutes);
 
 export default app;
